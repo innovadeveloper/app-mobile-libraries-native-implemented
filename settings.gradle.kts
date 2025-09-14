@@ -21,4 +21,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "app-mobile-libraries-2025"
 include(":app")
- 
+include(":simple-native-library")

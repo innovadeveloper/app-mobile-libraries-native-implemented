@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.innova.app_mobile_libraries_2025"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.innova.app_mobile_libraries_2025"
@@ -56,4 +56,6 @@ dependencies {
     androidTestImplementation(libs.androidx.ui.test.junit4)
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
+
+    implementation(project(":simple-native-library"))
 }
