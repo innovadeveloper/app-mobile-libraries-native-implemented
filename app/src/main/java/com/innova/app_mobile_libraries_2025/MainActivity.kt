@@ -44,7 +44,7 @@ class MainActivity : ComponentActivity() {
                     ){
                         val message = nativeLibraryExecutor.getStringValue()
                         val debitCode = nativeLibraryExecutor.getDebitCode()
-                        println("[TAG-NATIVE-INVOKE] message $message , debitCode $debitCode")
+                        println("[TAG-NATIVE-INVOKE 3] message $message , debitCode $debitCode")
                     }
                 }
             }
