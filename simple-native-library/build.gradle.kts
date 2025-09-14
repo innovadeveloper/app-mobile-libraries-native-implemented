@@ -13,8 +13,8 @@ android {
 
         // ndk setup #1
         ndk {
-//            abiFilters += setOf("arm64-v8a", "armeabi-v7a")
-            abiFilters += setOf("arm64-v8a")
+            abiFilters += setOf("arm64-v8a", "armeabi-v7a")
+//            abiFilters += setOf("arm64-v8a")
         }
         // ndk setup #2
         externalNativeBuild {
