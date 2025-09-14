@@ -19,6 +19,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -26,17 +27,28 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.innova.app_mobile_libraries_2025.ui.theme.Appmobilelibraries2025Theme
+import com.innova.simple_native_library.NativeLibraryExecutor
 
 class MainActivity : ComponentActivity() {
+
+    lateinit var nativeLibraryExecutor : NativeLibraryExecutor
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
         setContent {
+            nativeLibraryExecutor = remember { NativeLibraryExecutor() }
+
             Appmobilelibraries2025Theme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     ButtonGrid(
                         modifier = Modifier.padding(innerPadding)
-                    )
+                    ){
+                        val message = nativeLibraryExecutor.getStringValue()
+                        val debitCode = nativeLibraryExecutor.getDebitCode()
+                        println("[TAG-NATIVE-INVOKE] message $message , debitCode $debitCode")
+                    }
                 }
             }
         }
@@ -44,7 +56,7 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun ButtonGrid(modifier: Modifier = Modifier) {
+fun ButtonGrid(modifier: Modifier = Modifier, closure : () -> Unit) {
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -59,7 +71,9 @@ fun ButtonGrid(modifier: Modifier = Modifier) {
         ) {
             items(10) { index ->
                 Button(
-                    onClick = { },
+                    onClick = {
+                        closure.invoke()
+                    },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = Color.White,
                         contentColor = Color.Black
@@ -78,6 +92,6 @@ fun ButtonGrid(modifier: Modifier = Modifier) {
 @Composable
 fun ButtonGridPreview() {
     Appmobilelibraries2025Theme {
-        ButtonGrid()
+        ButtonGrid(){}
     }
 }
